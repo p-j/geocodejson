@@ -1,6 +1,14 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":preserveSemverRanges",
+    ":maintainLockFilesMonthly",
+    "group:all",
+    "schedule:monthly"
+  ],
   "separateMajorMinor": false,
-  "extends": [":preserveSemverRanges", "group:all", "schedule:monthly", ":maintainLockFilesMonthly"],
   "lockFileMaintenance": {
     "extends": ["group:all"],
     "commitMessageAction": "chore(dependencies): update dependencies"

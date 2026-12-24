@@ -1,35 +1,49 @@
 name: Build
 
 on:
-  - pull_request
-  - workflow_dispatch
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Installs pnpm, Node.js (from .nvmrc) and the dependencies
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          ref: ${{ github.head_ref }}
-
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-
-      - uses: creyD/prettier_action@v4.6
-        with:
-          prettier_options: --write **/*.{ts,js,css,json,md}
-          commit_message: 'style: prettified it for you :zap:'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - run: yarn --pure-lockfile --ignore-engines
-      - run: yarn lint
-      - run: yarn build
-      - run: yarn test
-        env:
-          CI: true
-
-      - uses: codecov/codecov-action@v5
+          cache: true
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test --coverage
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+
+  build:
+    name: build (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24, 26]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          runtime: node@${{ matrix.node }}
+          cache: true
+      - run: pnpm build
+      - run: pnpm test
+      - run: pnpm test:dist

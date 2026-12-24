@@ -1,4 +1,4 @@
-import { BANGeocodeResponse } from '..'
+import type { BANGeocodeResponse } from '../index.ts'
 
 export const streetType: BANGeocodeResponse = {
   type: 'FeatureCollection',

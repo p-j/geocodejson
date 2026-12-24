@@ -5,10 +5,9 @@
 > These packages provide a simple inteface for geocoding addresses exposing the underlying APIs filtering capabilities while returning all response in a standard format: [GeocodeJSON](https://github.com/geocoders/geocodejson-spec/tree/master/draft),
 > a [GeoJSON](https://tools.ietf.org/html/rfc7946) extension.
 >
-> These packages leverage [`cross-fetch`](https://github.com/lquixada/cross-fetch) to work on both backend & frontend
+> These packages rely on the native [`fetch`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) to work on both backend (Node.js 22+) & frontend
 
-[![lerna](https://img.shields.io/badge/build%20with-lerna-cc00ff?style=flat-square)](https://lerna.js.org/)
-[![lerna](https://img.shields.io/badge/released%20with-changeset-blue?style=flat-square)](https://github.com/atlassian/changesets/)
+[![changesets](https://img.shields.io/badge/released%20with-changesets-blue?style=flat-square)](https://github.com/changesets/changesets)
 [![codecov](https://img.shields.io/codecov/c/github/p-j/geocodejson?style=flat-square)](https://codecov.io/gh/p-j/geocodejson)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/p-j/geocodejson/build.yml?branch=main&style=flat-square)](https://github.com/p-j/geocodejson/actions?query=workflow%3ABuild)
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fp-j%2Fgeocodejson.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fp-j%2Fgeocodejson?ref=badge_shield)
@@ -33,7 +32,7 @@ const { url, options } = getFetchArgs({
 // url = 'https://api-adresse.data.gouv.fr/search?limit=1&postcode=75011&q=Place+de+la+R%C3%A9publique,+Paris,+France'
 // options = { method: 'GET' }
 
-// using cross-fetch; also adds the "query" property to the response
+// using the native fetch; also adds the "query" property to the response
 const rawResponseFromBANApi = await geocode({
   address: 'Place de la République, Paris, France',
   limit: 1,

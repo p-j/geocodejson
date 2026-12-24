@@ -2,33 +2,51 @@
   "name": "@p-j/geocodejson-googleapis",
   "version": "5.0.1",
   "description": "GeocodeJSON adapter for Google Maps Geocoding API",
-  "author": "Jérémie Parker <hi@pkr.sh>",
   "homepage": "https://github.com/p-j/geocodejson#readme",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/p-j/geocodejson.git"
-  },
   "bugs": {
     "url": "https://github.com/p-j/geocodejson/issues"
   },
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "license": "MIT",
+  "author": "Jérémie Parker <hi@pkr.sh>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/p-j/geocodejson.git",
+    "directory": "packages/geocodejson-googleapis"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
-    "@googlemaps/google-maps-services-js": "^3.3.26",
-    "@p-j/geocodejson-types": "5.0.1",
-    "@turf/helpers": "^7.0.0",
-    "cross-fetch": "^4.0.0",
-    "geojson": "^0.5.0",
-    "ngeohash": "^0.6.3"
+    "@googlemaps/google-maps-services-js": "^3.4.2",
+    "@p-j/geocodejson-types": "workspace:^",
+    "@turf/helpers": "catalog:",
+    "ngeohash": "catalog:"
   },
   "devDependencies": {
-    "@types/jest": "30.0.0",
-    "@types/ngeohash": "0.6.8"
+    "@types/geojson": "catalog:",
+    "@types/ngeohash": "catalog:"
   },
-  "scripts": {
-    "build": "rimraf ./dist && tsc -b ./tsconfig.build.json",
-    "test": "jest",
-    "clean": "rimraf ./dist"
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -1,35 +1,33 @@
 {
-  "name": "root",
+  "name": "geocodejson",
+  "version": "0.0.0",
+  "private": true,
   "license": "MIT",
   "author": "Jérémie Parker <hi@pkr.sh>",
-  "private": true,
-  "workspaces": [
-    "packages/*"
-  ],
-  "devDependencies": {
-    "@changesets/changelog-github": "0.5.1",
-    "@changesets/cli": "2.29.7",
-    "@types/jest": "30.0.0",
-    "@types/node": "^24",
-    "jest": "30.2.0",
-    "lerna": "9.0.0",
-    "prettier": "3.6.2",
-    "rimraf": "6.0.1",
-    "ts-jest": "29.4.4",
-    "ts-node": "10.9.2",
-    "typescript": "5.9.3"
-  },
-  "dependencies": {},
+  "type": "module",
   "scripts": {
-    "build": "lerna run build",
+    "build": "tsdown",
     "changeset": "changeset",
-    "lint": "prettier --check '**/*.{ts,js,css,json}'",
-    "format": "prettier --write '**/*.{ts,js,css,json,md}'",
-    "lerna": "lerna",
-    "release": "yarn build && changeset publish",
-    "test": "lerna run test -- --passWithNoTests --ci --coverage",
-    "clean": "lerna run clean && rimraf node_modules"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:dist",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint",
+    "release": "pnpm build && pnpm test:dist && changeset publish",
+    "test": "vitest run",
+    "test:dist": "node --test test/dist.test.js",
+    "typecheck": "tsc && tsc -p packages/geocodejson-types"
   },
-  "version": "0.0.0",
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+  "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.30.1"
 }

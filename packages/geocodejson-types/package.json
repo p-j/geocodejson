@@ -1,23 +1,26 @@
 {
   "name": "@p-j/geocodejson-types",
   "version": "5.0.1",
-  "author": "Jérémie Parker <hi@pkr.sh>",
+  "description": "TypeScript types for the GeocodeJSON format",
   "homepage": "https://github.com/p-j/geocodejson#readme",
+  "bugs": {
+    "url": "https://github.com/p-j/geocodejson/issues"
+  },
   "license": "MIT",
+  "author": "Jérémie Parker <hi@pkr.sh>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/p-j/geocodejson.git"
+    "url": "git+https://github.com/p-j/geocodejson.git",
+    "directory": "packages/geocodejson-types"
   },
-  "main": "",
-  "types": "index",
-  "peerDependencies": {
-    "geojson": "*"
+  "files": [
+    "index.d.ts"
+  ],
+  "types": "./index.d.ts",
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
-    "@types/geojson": "^7946.0.10"
-  },
-  "scripts": {
-    "build": "rimraf ./dist && tsc",
-    "clean": "rimraf ./dist"
+    "@types/geojson": "catalog:"
   }
 }

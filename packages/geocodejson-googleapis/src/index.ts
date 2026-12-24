@@ -1,1 +1,1 @@
-export * from './googleapis'
+export * from './googleapis.ts'

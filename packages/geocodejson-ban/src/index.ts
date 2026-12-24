@@ -1,2 +1,2 @@
-export * from './geocodejson-ban'
-export * from './api-adresse.type'
+export * from './geocodejson-ban.ts'
+export * from './api-adresse.type.ts'

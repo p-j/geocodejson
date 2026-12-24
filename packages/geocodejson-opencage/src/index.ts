@@ -1,2 +1,2 @@
-export * from './opencage.types'
-export * from './opencage'
+export * from './opencage.types.ts'
+export * from './opencage.ts'

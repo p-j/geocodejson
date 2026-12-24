@@ -1,7 +1,6 @@
-import { parse, geocode, getFetchArgs, GoogleGeocodeResponse } from './googleapis'
-import * as fixtures from './__fixtures__/googleapis'
-
-// const jsonLog = (obj: Object, name?: string) => console.log(name, JSON.stringify(obj, null, 2))
+import { describe, expect, it, vi } from 'vitest'
+import { parse, geocode, getFetchArgs, type GoogleGeocodeResponse } from './googleapis.ts'
+import * as fixtures from './__fixtures__/googleapis.ts'
 
 describe('geocodejson-googleapis', () => {
   it('defines parse & geocode', () => {
@@ -345,6 +344,25 @@ describe('geocodejson-googleapis', () => {
   })
 
   describe('geocode', () => {
-    // TODO: add tests with mocked response
+    it('calls the API and adds the query to the raw response', async () => {
+      const fetchMock = vi.fn<typeof fetch>(async () => Response.json(fixtures.defaultResponse))
+      vi.stubGlobal('fetch', fetchMock)
+
+      const response = await geocode({ apiKey: 'abcabc', address: '1600 Amphitheatre Parkway' })
+
+      const { url, options } = getFetchArgs({
+        key: 'abcabc',
+        address: '1600 Amphitheatre Parkway',
+        language: 'en' as any,
+      })
+      expect(fetchMock).toHaveBeenCalledExactlyOnceWith(url, options)
+      expect(response).toStrictEqual({ ...fixtures.defaultResponse, query: '1600 Amphitheatre Parkway' })
+    })
+
+    it('rejects when neither apiKey nor key is provided', async () => {
+      await expect(geocode({ apiKey: '', address: '1600 Amphitheatre Parkway' })).rejects.toThrow(
+        'The Google API Key must be provided either as "apiKey" or "key".',
+      )
+    })
   })
 })

@@ -5,10 +5,9 @@
 > These packages provide a simple inteface for geocoding addresses exposing the underlying APIs filtering capabilities while returning all response in a standard format: [GeocodeJSON](https://github.com/geocoders/geocodejson-spec/tree/master/draft),
 > a [GeoJSON](https://tools.ietf.org/html/rfc7946) extension.
 >
-> These packages leverage [`cross-fetch`](https://github.com/lquixada/cross-fetch) to work on both backend & frontend
+> These packages rely on the native [`fetch`](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) to work on both backend (Node.js 22+) & frontend
 
-[![lerna](https://img.shields.io/badge/build%20with-lerna-cc00ff?style=flat-square)](https://lerna.js.org/)
-[![lerna](https://img.shields.io/badge/released%20with-changeset-blue?style=flat-square)](https://github.com/atlassian/changesets/)
+[![changesets](https://img.shields.io/badge/released%20with-changesets-blue?style=flat-square)](https://github.com/changesets/changesets)
 [![codecov](https://img.shields.io/codecov/c/github/p-j/geocodejson?style=flat-square)](https://codecov.io/gh/p-j/geocodejson)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/p-j/geocodejson/build.yml?branch=main&style=flat-square)](https://github.com/p-j/geocodejson/actions?query=workflow%3ABuild)
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fp-j%2Fgeocodejson.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fp-j%2Fgeocodejson?ref=badge_shield)
@@ -32,6 +31,22 @@ Each provider package export 2 main functions:
 - `parse`: parse the raw response from the API and return a properly formatted GeocodeJSON response equivalent
 
 Refer to each packages README for a list of options linked to the underlying API capabilities.
+
+## Development
+
+This repository is a [pnpm](https://pnpm.io) workspace. The required Node.js version is in [`.nvmrc`](.nvmrc).
+
+| Command          | Description                                                                                                          |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install`   | Install the dependencies                                                                                             |
+| `pnpm check`     | Run every check below, as CI does                                                                                    |
+| `pnpm format`    | Format with [oxfmt](https://oxc.rs/docs/guide/usage/formatter)                                                       |
+| `pnpm lint`      | Lint with [oxlint](https://oxc.rs/docs/guide/usage/linter)                                                           |
+| `pnpm typecheck` | Type check with TypeScript                                                                                           |
+| `pnpm test`      | Run the unit tests with [Vitest](https://vitest.dev)                                                                 |
+| `pnpm build`     | Build the packages (ESM, CommonJS & type declarations) with [tsdown](https://tsdown.dev)                             |
+| `pnpm test:dist` | Check the public API of the built packages                                                                           |
+| `pnpm changeset` | Describe a change to release. Merging it to `main` opens a release PR, merging that PR publishes the packages to npm |
 
 ## Roadmap
 

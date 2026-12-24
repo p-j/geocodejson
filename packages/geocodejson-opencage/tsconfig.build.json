@@ -1,7 +1,0 @@
-{
-  "extends": "../../tsconfig.build",
-  "compilerOptions": {
-    "outDir": "./dist"
-  },
-  "include": ["./src"]
-}
