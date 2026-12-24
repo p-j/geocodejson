@@ -1,6 +1,6 @@
 {
   "name": "@p-j/geocodejson-ban",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "description": "GeocodeJSON adapter for the French Base Adresse Nationale (api-adresse.data.gouv.fr)",
   "homepage": "https://github.com/p-j/geocodejson#readme",
   "bugs": {
