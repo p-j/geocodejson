@@ -1,9 +1,12 @@
 name: Release
 
+# npm trusted publishing is bound to this file name: renaming it breaks releases
 on:
   push:
     branches:
       - main
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 permissions:
   id-token: write # Required for OIDC
@@ -17,18 +20,16 @@ jobs:
 
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v5
+      # Installs pnpm, Node.js (from .nvmrc) and the dependencies.
+      # No cache here: a poisoned one could end up in a published package.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+      - uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
-          node-version: 24
-          registry-url: https://registry.npmjs.org
-      - run: yarn --pure-lockfile --ignore-engines
-      - uses: changesets/action@v1
-        with:
-          publish: yarn release
-          commit: "chore(release): publish"
-          title: Publish next versions
+          publish-script: pnpm release
+          commit-message: 'chore(release): publish'
+          pr-title: Publish next versions
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Used by @changesets/changelog-github

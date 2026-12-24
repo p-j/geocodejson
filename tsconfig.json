@@ -1,23 +1,25 @@
 {
+  "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
-    "declaration": true,
-    "preserveSymlinks": true,
-    "target": "esnext",
-    "module": "commonjs",
-    "lib": ["ESNext"],
-    "moduleResolution": "node",
-    "alwaysStrict": true,
-    "noImplicitAny": true,
+    "target": "ES2023",
+    // DOM provides the web-standard APIs (fetch, URLSearchParams). Node types are left out on purpose:
+    // the packages must keep working in browsers and edge runtimes.
+    "lib": ["ES2023", "DOM"],
+    "types": [],
+    "module": "NodeNext",
+    "noEmit": true,
+
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
     "noImplicitReturns": true,
-    "noImplicitThis": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "preserveConstEnums": true,
-    "sourceMap": true,
-    "strict": true,
-    "strictBindCallApply": true,
-    "strictFunctionTypes": true,
-    "strictNullChecks": true,
-    "strictPropertyInitialization": true
-  }
+
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true
+  },
+  "include": ["packages/*/src", "*.config.ts"]
 }

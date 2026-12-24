@@ -1,12 +1,11 @@
 import type { GeocodeFeature, GeocodeOptions, GeocodeResponse } from '@p-j/geocodejson-types'
 import { featureCollection } from '@turf/helpers'
-import fetch from 'cross-fetch'
-import * as geohash from 'ngeohash'
+import geohash from 'ngeohash'
 import type {
   OpenCageGeoJSONFeatureProperties,
   OpenCageGeoJSONResponse,
   OpenCageGeocodeRequestParams,
-} from './opencage.types'
+} from './opencage.types.ts'
 
 export const opencageBaseUrl = 'https://api.opencagedata.com/geocode/v1/geojson'
 

@@ -1,0 +1,9 @@
+packages:
+  - packages/*
+
+# Versions shared by several packages
+catalog:
+  '@turf/helpers': ^7.5.1
+  '@types/geojson': ^7946.0.16
+  '@types/ngeohash': ^0.6.8
+  ngeohash: ^0.6.4

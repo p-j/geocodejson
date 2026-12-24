@@ -8,12 +8,11 @@ import type {
 import {
   defaultUrl as _googleBaseUrl,
   defaultParamsSerializer as googleParamsSerializer,
-} from '@googlemaps/google-maps-services-js/dist/geocode/geocode'
+} from '@googlemaps/google-maps-services-js/dist/geocode/geocode.js'
 import type { GeocodeFeature, GeocodeOptions, GeocodeResponse, GeocodeType } from '@p-j/geocodejson-types'
 import { featureCollection, point } from '@turf/helpers'
-import fetch from 'cross-fetch'
 import type { BBox, Position } from 'geojson'
-import * as geohash from 'ngeohash'
+import geohash from 'ngeohash'
 
 export type GoogleGeocodeRequestParams = Omit<GoogleGeocodeRequest['params'], 'client_id' | 'client_secret'> &
   ApiKeyParams

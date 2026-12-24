@@ -1,8 +1,7 @@
-import * as fixtures from './__fixtures__/opencage'
-import { geocode, getFetchArgs, opencageBaseUrl, parse } from './opencage'
-import type { OpenCageGeocodeRequestParams } from './opencage.types'
-
-// const jsonLog = (obj: Object, name?: string) => console.log(name, JSON.stringify(obj, null, 2))
+import { describe, expect, it, vi } from 'vitest'
+import * as fixtures from './__fixtures__/opencage.ts'
+import { geocode, getFetchArgs, opencageBaseUrl, parse } from './opencage.ts'
+import type { OpenCageGeocodeRequestParams } from './opencage.types.ts'
 
 describe('geocodejson-opencage', () => {
   it('defines parse & geocode', () => {
@@ -370,6 +369,22 @@ describe('geocodejson-opencage', () => {
   })
 
   describe('geocode', () => {
-    // TODO: add tests with mocked responses
+    it('calls the API and adds the query to the raw response', async () => {
+      const { query: _query, ...body } = fixtures.attractionType
+      const fetchMock = vi.fn<typeof fetch>(async () => Response.json(body))
+      vi.stubGlobal('fetch', fetchMock)
+
+      const response = await geocode({ apiKey: 'abcabc', address: 'Place de la République', limit: 1 })
+
+      const { url, options } = getFetchArgs({
+        apiKey: 'abcabc',
+        address: 'Place de la République',
+        limit: 1,
+        q: 'Place de la République',
+        key: 'abcabc',
+      } as OpenCageGeocodeRequestParams)
+      expect(fetchMock).toHaveBeenCalledExactlyOnceWith(url, options)
+      expect(response).toStrictEqual({ ...body, query: 'Place de la République' })
+    })
   })
 })

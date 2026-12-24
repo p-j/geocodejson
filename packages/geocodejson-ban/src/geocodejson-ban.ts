@@ -1,7 +1,6 @@
 import type { GeocodeFeature, GeocodeOptions, GeocodeResponse } from '@p-j/geocodejson-types'
-import fetch from 'cross-fetch'
-import * as geohash from 'ngeohash'
-import type { BANGeocodeRequestParams, BANGeocodeResponse, BANProperties } from './api-adresse.type'
+import geohash from 'ngeohash'
+import type { BANGeocodeRequestParams, BANGeocodeResponse, BANProperties } from './api-adresse.type.ts'
 
 export type GeocodeParams = ({ address: string; q?: string } | { address?: string; q: string }) &
   Omit<GeocodeOptions, 'address'> &

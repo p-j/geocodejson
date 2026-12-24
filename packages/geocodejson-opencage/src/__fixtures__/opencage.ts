@@ -1,4 +1,4 @@
-import type { OpenCageGeoJSONResponse } from '../opencage.types'
+import type { OpenCageGeoJSONResponse } from '../opencage.types.ts'
 
 export const attractionType: OpenCageGeoJSONResponse = {
   documentation: 'https://opencagedata.com/api',
