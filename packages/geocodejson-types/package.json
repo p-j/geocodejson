@@ -1,6 +1,6 @@
 {
   "name": "@p-j/geocodejson-types",
-  "version": "5.0.1",
+  "version": "5.0.2",
   "description": "TypeScript types for the GeocodeJSON format",
   "homepage": "https://github.com/p-j/geocodejson#readme",
   "bugs": {

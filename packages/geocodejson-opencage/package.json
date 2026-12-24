@@ -1,6 +1,6 @@
 {
   "name": "@p-j/geocodejson-opencage",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "description": "GeocodeJSON adapter for OpenCage Geocoding API",
   "homepage": "https://github.com/p-j/geocodejson#readme",
   "bugs": {
