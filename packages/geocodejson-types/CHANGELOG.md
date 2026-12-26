@@ -1,5 +1,11 @@
 # @p-j/geocodejson-types
 
+## 5.0.2
+
+### Patch Changes
+
+- [#116](https://github.com/p-j/geocodejson/pull/116) [`b2d1246`](https://github.com/p-j/geocodejson/commit/b2d1246935a180416afb29df3df531b4a39e5449) Thanks [@p-j](https://github.com/p-j)! - Drop the `geojson` peer dependency. The types only ever relied on `@types/geojson`, which is already a dependency.
+
 ## 5.0.1
 
 ### Patch Changes

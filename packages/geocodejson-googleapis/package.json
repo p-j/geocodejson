@@ -1,6 +1,6 @@
 {
   "name": "@p-j/geocodejson-googleapis",
-  "version": "5.0.1",
+  "version": "6.0.0",
   "description": "GeocodeJSON adapter for Google Maps Geocoding API",
   "homepage": "https://github.com/p-j/geocodejson#readme",
   "bugs": {
